@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Morrow",
+  "version": "0.1.0",
+  "identifier": "app.morrow.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "title": "Morrow",
+      "width": 1440,
+      "height": 920,
+      "minWidth": 900,
+      "minHeight": 650,
+      "resizable": true,
+      "decorations": false,
+      "transparent": true,
+      "shadow": true
+    }],
+    "security": { "csp": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' asset: http://asset.localhost data:;" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "windows": { "nsis": { "displayLanguageSelector": false } }
+  }
+}
