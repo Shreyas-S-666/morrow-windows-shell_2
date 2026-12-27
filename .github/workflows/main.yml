@@ -11,6 +11,10 @@ jobs:
   windows:
     runs-on: windows-latest
 
+    defaults:
+      run:
+        working-directory: ./morrow-shell
+
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -36,7 +40,7 @@ jobs:
         with:
           name: Morrow-Windows-Installers
           path: |
-            src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/bundle/msi/*.msi
+            morrow-shell/src-tauri/target/release/bundle/nsis/*.exe
+            morrow-shell/src-tauri/target/release/bundle/msi/*.msi
           if-no-files-found: error
           retention-days: 30
